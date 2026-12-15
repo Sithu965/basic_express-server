@@ -1,0 +1,12 @@
+[
+  {
+    "username": "HStti",
+    "password": "$2b$10$spdYogkHqBZ1hiHmTr63a.w1q6REaNq1JrHYp5smjN5PzFhSR70Ne",
+    "roles": {
+      "User": 2001,
+      "Editor": 1984,
+      "Admin": 5150
+    },
+    "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6IkhTdHRpIiwiaWF0IjoxNzM2OTI5OTk2LCJleHAiOjE3MzcwMTYzOTZ9.Xu_LEzL7_Wpq1Waacf9XjUWOjNyAkpiDYU8DoVdBzEU"
+  }
+]
