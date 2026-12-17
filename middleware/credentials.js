@@ -1,4 +1,4 @@
-const { whiteList } = require("./config/corsOption");
+const { whiteList } = require("../config/corsOption");
 
 const credentials = (req, res, next) => {
   const origin = req.headers.origin;

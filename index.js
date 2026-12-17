@@ -1,4 +1,3 @@
-require("dotenv").config();
 const express = require("express");
 const path = require("path");
 const cors = require("cors");
@@ -16,6 +15,21 @@ const mongoose = require("mongoose");
 const app = express();
 
 const PORT = process.env.PORT || 3500;
+
+/**
+ * Load environment variables from .env file, where API keys and passwords are configured.
+ */
+try {
+  process.loadEnvFile(".env");
+} catch (err) {
+  if (err && err.code === "ENOENT") {
+    console.log(
+      "No .env file found. This is OK if the required environment variables are already set in your environment.",
+    );
+  } else {
+    console.error("Error loading .env file:", err);
+  }
+}
 
 // Connect to MongoDB
 dbConnect();
@@ -65,6 +79,11 @@ app.all("*", (req, res) => {
 
 // custom error Handler middleware
 app.use(errorLogger);
+
+mongoose.connection.on("error", (err) => {
+  console.log("MongoDB connection error. Please make sure MongoDB is running.");
+  process.exit(1);
+});
 
 mongoose.connection.once("open", () => {
   console.log("Connected to MongoDB");
